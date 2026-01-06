@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro BMX El Oro 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #1e3c72;
+        }
+        
+        .header h1 {
+            color: #1e3c72;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .bike-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        label .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #2a5298;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        .radio-option:hover {
+            border-color: #2a5298;
+            background: #f0f4ff;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #2a5298;
+        }
+        
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .edad-display {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+            border-left: 5px solid #2a5298;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .edad-display .edad-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        
+        .edad-display strong {
+            color: #1e3c72;
+            font-size: 17px;
+        }
+        
+        .edad-display .edad-numero {
+            color: #2a5298;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-export {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(22, 163, 74, 0.3);
+        }
+        
+        .btn-export:hover {
+            background: linear-gradient(135deg, #15803d, #16a34a);
+            transform: translateY(-2px);
+        }
+        
+        .records-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid #e0e0e0;
+        }
+        
+        .records-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .records-header h3 {
+            color: #1e3c72;
+            font-size: 24px;
+        }
+        
+        .records-count {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: white;
+        }
+        
+        .records-table th {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        .records-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+        }
+        
+        .records-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .records-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: slideDown 0.5s;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+        
+        .alert-warning {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .records-table {
+                font-size: 12px;
+            }
+            
+            .records-table th,
+            .records-table td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="bike-icon">🚴‍♂️</div>
+            <h1>DATOS DE PARTICIPANTES</h1>
+            <p><strong>BMX EL ORO 2026</strong></p>
+            <p style="margin-top: 10px; font-size: 14px;">Complete todos los campos marcados con <span style="color: #e74c3c;">*</span></p>
+        </div>
+        
+        <form id="bmxForm">
+            <!-- DATOS DEL PARTICIPANTE -->
+            <div class="section-title">
+                👤 Datos del Participante
+            </div>
+            
+            <div class="form-group">
+                <label for="nombreParticipante">
+                    Nombres y Apellidos del Participante
+                    <span class="required">*</span>
+                </label>
+                <input type="text" id="nombreParticipante" placeholder="Ej: Juan Carlos Pérez López" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="fechaNacimiento">
+                    Fecha de Nacimiento
+                    <span class="required">*</span>
+                </label>
+                <input type="date" id="fechaNacimiento" required>
+                <div class="edad-display hidden" id="edadDisplay">
+                    <span class="edad-icon">🎂</span>
+                    <strong>Edad calculada:</strong> 
+                    <span class="edad-numero" id="edadTexto"></span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="tallaJerseyNino">
+                    Talla de Jersey (Niño)
+                    <span class="required">*</span>
+                </label>
+                <select id="tallaJerseyNino" required>
+                    <option value="">-- Seleccione una talla --</option>
+                    <option value="6">Talla 6</option>
+                    <option value="8">Talla 8</option>
+                    <option value="10">Talla 10</option>
+                    <option value="12">Talla 12</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    ¿Participará en el Campeonato Nacional 2026?
+                    <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="campeonatoSi" name="campeonato" value="Sí" required>
+                        <label for="campeonatoSi">✅ Sí</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="campeonatoNo" name="campeonato" value="No">
+                        <label for="campeonatoNo">❌ No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DATOS DEL REPRESENTANTE -->
+            <div class="section-title">
+                👨‍👩‍👦 Datos del Representante Legal
+            </div>
+            
+            <div class="form-group">
+                <label for="nombreRepresentante">
+                    Nombres y Apellidos del Representante
+                    <span class="required">*</span>
+                </label>
+                <input type="text" id="nombreRepresentante" placeholder="Ej: María Elena Gómez Martínez" required>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    ¿El representante necesita jersey?
+                    <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="jerseyRepSi" name="jerseyRep" value="Sí" required>
+                        <label for="jerseyRepSi">✅ Sí</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="jerseyRepNo" name="jerseyRep" value="No">
+                        <label for="jerseyRepNo">❌ No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group hidden" id="tallaRepGroup">
+                <label for="tallaJerseyRep">
+                    Talla de Jersey (Representante)
+                    <span class="required">*</span>
+                </label>
+                <select id="tallaJerseyRep">
+                    <option value="">-- Seleccione una talla --</option>
+                    <option value="S">S (Small)</option>
+                    <option value="M">M (Medium)</option>
+                    <option value="L">L (Large)</option>
+                    <option value="XL">XL (Extra Large)</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-submit">
+                ✅ REGISTRAR PARTICIPANTE
+            </button>
+        </form>
+        
+        <button onclick="exportarExcel()" class="btn-export">
+            📊 EXPORTAR A EXCEL
+        </button>
+        
+        <!-- TABLA DE REGISTROS -->
+        <div class="records-section">
+            <div class="records-header">
+                <h3>📋 Registros</h3>
+                <span class="records-count" id="totalRegistros">0 participantes</span>
+            </div>
+            
+            <div class="table-container">
+                <table class="records-table" id="tablaRegistros">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Participante</th>
+                            <th>Edad</th>
+                            <th>Talla Niño</th>
+                            <th>Campeonato</th>
+                            <th>Representante</th>
+                            <th>Jersey Rep.</th>
+                            <th>Talla Rep.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 30px; color: #999;">
+                                No hay participantes registrados aún
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librería para exportar a Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        // Array para almacenar los registros
+        let registros = JSON.parse(localStorage.getItem('registrosBMX')) || [];
+        
+        // Cargar registros al iniciar
+        window.onload = function() {
+            actualizarTabla();
+        };
+        
+        // Calcular edad automáticamente cuando cambia la fecha
+        document.getElementById('fechaNacimiento').addEventListener('change', function() {
+            const fechaNac = new Date(this.value);
+            const hoy = new Date();
+            
+            // Validar que la fecha no sea futura
+            if (fechaNac > hoy) {
+                alert('⚠️ La fecha de nacimiento no puede ser futura');
+                this.value = '';
+                document.getElementById('edadDisplay').classList.add('hidden');
+                return;
+            }
+            
+            let anos = hoy.getFullYear() - fechaNac.getFullYear();
+            let meses = hoy.getMonth() - fechaNac.getMonth();
+            
+            if (meses < 0 || (meses === 0 && hoy.getDate() < fechaNac.getDate())) {
+                anos--;
+                meses += 12;
+            }
+            
+            if (hoy.getDate() < fechaNac.getDate()) {
+                meses--;
+            }
+            
+            const edadDisplay = document.getElementById('edadDisplay');
+            const edadTexto = document.getElementById('edadTexto');
+            
+            edadTexto.textContent = `${anos} años y ${meses} meses`;
+            edadDisplay.classList.remove('hidden');
+        });
+        
+        // Mostrar/ocultar campo de talla del representante
+        document.querySelectorAll('input[name="jerseyRep"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const tallaRepGroup = document.getElementById('tallaRepGroup');
+                const tallaRepSelect = document.getElementById('tallaJerseyRep');
+                
+                if (this.value === 'Sí') {
+                    tallaRepGroup.classList.remove('hidden');
+                    tallaRepSelect.required = true;
+                } else {
+                    tallaRepGroup.classList.add('hidden');
+                    tallaRepSelect.required = false;
+                    tallaRepSelect.value = '';
+                }
+            });
+        });
+        
+        // Manejar envío del formulario
+        document.getElementById('bmxForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar que haya seleccionado talla de representante si es necesario
+            const jerseyRep = document.querySelector('input[name="jerseyRep"]:checked').value;
+            const tallaRep = document.getElementById('tallaJerseyRep').value;
+            
+            if (jerseyRep === 'Sí' && !tallaRep) {
+                alert('⚠️ Por favor seleccione la talla del jersey del representante');
+                return;
+            }
+            
+            // Calcular edad
+            const fechaNac = new Date(document.getElementById('fechaNacimiento').value);
+            const hoy = new Date();
+            
+            let anos = hoy.getFullYear() - fechaNac.getFullYear();
+            let meses = hoy.getMonth() - fechaNac.getMonth();
+            
+            if (meses < 0 || (meses === 0 && hoy.getDate() < fechaNac.getDate())) {
+                anos--;
+                meses += 12;
+            }
+            
+            if (hoy.getDate() < fechaNac.getDate()) {
+                meses--;
+            }
+            
+            // Crear objeto de registro
+            const registro = {
+                id: Date.now(),
+                nombreParticipante: document.getElementById('nombreParticipante').value.trim(),
+                fechaNacimiento: document.getElementById('fechaNacimiento').value,
+                edad: `${anos} años y ${meses} meses`,
+                anos: anos,
+                meses: meses,
+                tallaJerseyNino: document.getElementById('tallaJerseyNino').value,
+                campeonato: document.querySelector('input[name="campeonato"]:checked').value,
+                nombreRepresentante: document.getElementById('nombreRepresentante').value.trim(),
+                jerseyRep: jerseyRep,
+                tallaJerseyRep: tallaRep || 'N/A',
+                fechaRegistro: new Date().toLocaleString('es-EC')
+            };
+            
+            // Agregar al array
+            registros.push(registro);
+            
+            // Guardar en localStorage
+            localStorage.setItem('registrosBMX', JSON.stringify(registros));
+            
+            // Actualizar tabla
+            actualizarTabla();
+            
+            // Limpiar formulario
+            this.reset();
+            document.getElementById('edadDisplay').classList.add('hidden');
+            document.getElementById('tallaRepGroup').classList.add('hidden');
+            document.getElementById('tallaJerseyRep').required = false;
+            
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Mostrar mensaje de éxito
+            mostrarAlerta('✅ ¡Participante registrado exitosamente!', 'success');
+        });
+        
+        // Actualizar tabla de registros
+        function actualizarTabla() {
+            const tbody = document.getElementById('tablaBody');
+            tbody.innerHTML = '';
+            
+            if (registros.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 30px; color: #999;">
+                            No hay participantes registrados aún
+                        </td>
+                    </tr>
+                `;
+            } else {
+                registros.forEach((reg, index) => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td><strong>${index + 1}</strong></td>
+                        <td>${reg.nombreParticipante}</td>
+                        <td>${reg.edad}</td>
+                        <td><strong>${reg.tallaJerseyNino}</strong></td>
+                        <td>${reg.campeonato === 'Sí' ? '✅' : '❌'}</td>
+                        <td>${reg.nombreRepresentante}</td>
+                        <td>${reg.jerseyRep === 'Sí' ? '✅' : '❌'}</td>
+                        <td><strong>${reg.tallaJerseyRep}</strong></td>
+                    `;
+                });
+            }
+            
+            // Actualizar contador
+            const total = registros.length;
+            document.getElementById('totalRegistros').textContent = 
+                `${total} participante${total !== 1 ? 's' : ''}`;
+        }
+        
+        // Exportar a Excel
+        function exportarExcel() {
+            if (registros.length === 0) {
+                mostrarAlerta('⚠️ No hay registros para exportar', 'warning');
+                return;
+            }
+            
+            // Preparar datos para Excel
+            const datosExcel = registros.map((reg, index) => ({
+                'N°': index + 1,
+                'Nombres y Apellidos': reg.nombreParticipante,
+                'Fecha Nacimiento': reg.fechaNacimiento,
+                'Edad (Años)': reg.anos,
+                'Edad (Meses)': reg.meses,
+                'Edad Completa': reg.edad,
+                'Talla Jersey Niño': reg.tallaJerseyNino,
+                'Campeonato Nacional 2026': reg.campeonato,
+                'Representante': reg.nombreRepresentante,
+                'Jersey Representante': reg.jerseyRep,
+                'Talla Jersey Representante': reg.tallaJerseyRep,
+                'Fecha de Registro': reg.fechaRegistro
+            }));
+            
+            // Crear libro de Excel
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(datosExcel);
+            
+            // Ajustar ancho de columnas
+            ws['!cols'] = [
+                {wch: 5},   // N°
+                {wch: 30},  // Nombres
+                {wch: 15},  // Fecha Nac
+                {wch: 12},  // Edad Años
+                {wch: 12},  // Edad Meses
+                {wch: 20},  // Edad Completa
+                {wch: 18},  // Talla Niño
+                {wch: 25},  // Campeonato
+                {wch: 30},  // Representante
+                {wch: 20},  // Jersey Rep
+                {wch: 25},  // Talla Rep
+                {wch: 20}   // Fecha Registro
+            ];
+            
+            XLSX.utils.book_append_sheet(wb, ws, 'Participantes BMX');
+            
+            // Descargar archivo
+            const fecha = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `Participantes_BMX_El_Oro_2026_${fecha}.xlsx`);
+            
+            mostrarAlerta('✅ Archivo Excel descargado exitosamente', 'success');
+        }
+        
+        // Mostrar alertas
+        function mostrarAlerta(mensaje, tipo) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${tipo}`;
+            alertDiv.textContent = mensaje;
+            
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
